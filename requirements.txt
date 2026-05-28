@@ -1,0 +1,21 @@
+# C1 Speaking Trainer — dependencias núcleo (mínimas y portables)
+# La app arranca y todo el flujo demo funciona solo con estas.
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+sqlmodel==0.0.22
+pydantic-settings==2.7.1
+httpx==0.28.1
+python-multipart==0.0.20
+numpy==2.4.6
+soundfile==0.12.1
+reportlab==4.5.1
+edge-tts==7.2.8
+psutil==7.2.2
+truststore==0.10.4
+
+# --- Opcionales (mejoran la app; ver requirements-ml.txt) ---
+# Estas se importan de forma perezosa: si no están instaladas, la app
+# degrada con elegancia (transcripción y embeddings tienen fallback).
+#   faster-whisper          -> transcripción de voz (Practice con micro)
+#   sentence-transformers   -> embeddings reales para búsqueda de vocabulario
+#   librosa                 -> métricas de audio más finas (hay fallback con soundfile+numpy)

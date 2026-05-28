@@ -1,0 +1,8 @@
+C:\dev\tricio\tricio-english\app\schemas.py:11: UserWarning: Field name "register" in "VocabEntry" shadows an attribute in parent "BaseModel"
+  class VocabEntry(BaseModel):
+C:\dev\tricio\tricio-english\.venv\Lib\site-packages\sqlmodel\main.py:536: UserWarning: Field name "register" in "VocabItem" shadows an attribute in parent "SQLModel"
+  new_cls = super().__new__(cls, name, bases, dict_used, **config_kwargs)
+INFO:     Started server process [30056]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)

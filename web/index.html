@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C1 Speaking Trainer</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E🎙️%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🎙️</span>
+      <div>
+        <h1>C1 Speaking Trainer</h1>
+        <p class="tagline">Practica monólogo, diálogo y mediación. Mejora tu speaking, no memorices respuestas.</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <div id="llm-pill" class="pill demo" title="Click para reintentar autodetección">
+        <span class="dot"></span> <span class="pill-text">Detectando LLM…</span>
+      </div>
+      <button id="theme-toggle" class="btn ghost" title="Cambiar tema">🌓</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="coach" role="tab">Coach</button>
+    <button class="tab" data-tab="trainer" role="tab">Trainer</button>
+    <button class="tab" data-tab="practice" role="tab">Practice</button>
+    <button class="tab" data-tab="settings" role="tab">Ajustes LLM</button>
+  </nav>
+
+  <main>
+    <!-- COACH -->
+    <section id="tab-coach" class="panel active" role="tabpanel">
+      <h2>Estrategia de examen</h2>
+      <p class="muted">Pasos memorizables, errores típicos y tarjetas para ensayar bajo presión.</p>
+
+      <div class="grid two">
+        <article class="card">
+          <h3>Monólogo (3-4 min)</h3>
+          <ol>
+            <li><b>Encuadra</b> el tema en 1 frase: por qué importa hoy.</li>
+            <li><b>Postura</b> clara en otra frase.</li>
+            <li><b>Dos motivos</b>, cada uno con un ejemplo concreto.</li>
+            <li><b>Contraargumento</b> + refutación breve.</li>
+            <li><b>Cierre memorable</b>: una idea que se recuerde.</li>
+          </ol>
+          <p class="hint">Evita: empezar con «Well, I think…», listas planas sin ejemplos, cerrar con «That's all».</p>
+        </article>
+
+        <article class="card">
+          <h3>Diálogo 1-to-1 (5 min)</h3>
+          <ol>
+            <li><b>Escucha</b> la pregunta entera antes de responder.</li>
+            <li>Postura + <b>matiz</b> («Broadly yes, but…»).</li>
+            <li>Reacciona a lo que dice el examinador: cita una palabra suya.</li>
+            <li>Pide aclaración si no entiendes: «Could you rephrase that?».</li>
+            <li>Cierra cada turno con una <b>frase puente</b>.</li>
+          </ol>
+          <p class="hint">Evita: monopolizar el turno, contestar con monosílabos, ignorar el follow-up.</p>
+        </article>
+
+        <article class="card">
+          <h3>Mediación</h3>
+          <ol>
+            <li>Identifica <b>fuente</b>, <b>público</b> y <b>propósito</b>.</li>
+            <li><b>Encapsula</b> la idea principal en una sola frase.</li>
+            <li>Selecciona <b>2-3</b> puntos clave (no más).</li>
+            <li>Adapta el <b>registro</b> y simplifica el léxico técnico.</li>
+            <li>Cierra con la <b>implicación</b> para tu interlocutor.</li>
+          </ol>
+          <p class="hint">Evita: traducir literal, copiar frases textuales, perderte en detalles.</p>
+        </article>
+
+        <article class="card">
+          <h3>Tarjetas de presión (úsalas mentalmente)</h3>
+          <ul class="cards">
+            <li><b>Si te quedas en blanco:</b> «Let me come at this from a different angle…».</li>
+            <li><b>Si repites:</b> sustituye por un sinónimo del campo semántico.</li>
+            <li><b>Si te aceleras:</b> haz una micropausa después del conector.</li>
+            <li><b>Si pierdes el hilo:</b> «To circle back to my main point…».</li>
+            <li><b>Si te corrigen:</b> incorpora la corrección en tu siguiente frase.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- TRAINER -->
+    <section id="tab-trainer" class="panel" role="tabpanel">
+      <h2>Generar sesión</h2>
+      <form id="trainer-form" class="form">
+        <div class="row">
+          <label>Formato
+            <select name="exam_format">
+              <option value="monologue">Monólogo</option>
+              <option value="dialogue">Diálogo 1-to-1</option>
+              <option value="mediation">Mediación</option>
+            </select>
+          </label>
+          <label class="grow">Tema (opcional)
+            <input type="text" name="topic" placeholder="Ej.: The role of social media in shaping public opinion" />
+          </label>
+        </div>
+        <label id="mediation-source-wrap" hidden>Texto fuente para mediar (mediación)
+          <textarea name="mediation_source" rows="4" placeholder="Pega aquí un fragmento de noticia, informe o memo…"></textarea>
+        </label>
+        <div class="row">
+          <button class="btn primary" type="submit">Generar</button>
+          <span id="trainer-status" class="muted"></span>
+        </div>
+      </form>
+
+      <article id="trainer-result" class="card result" hidden></article>
+    </section>
+
+    <!-- PRACTICE -->
+    <section id="tab-practice" class="panel" role="tabpanel">
+      <h2>Practica tu respuesta</h2>
+      <p class="muted">Escribe o graba tu respuesta. Si grabas, transcribimos en local con Whisper y analizamos tu entrega.</p>
+      <div id="practice-context" class="card subtle" hidden></div>
+
+      <div class="practice-controls">
+        <button id="rec-toggle" class="btn">🎤 Empezar grabación</button>
+        <span id="rec-timer" class="muted">00:00</span>
+        <audio id="rec-playback" controls hidden></audio>
+      </div>
+
+      <label>Tu respuesta (puedes escribirla o usar la transcripción)
+        <textarea id="practice-answer" rows="8" placeholder="Escribe aquí tu respuesta en inglés…"></textarea>
+      </label>
+
+      <div class="row">
+        <button id="evaluate-text" class="btn primary">Evaluar texto</button>
+        <button id="evaluate-audio" class="btn" disabled>Evaluar audio + texto</button>
+        <span id="practice-status" class="muted"></span>
+      </div>
+
+      <article id="practice-result" class="card result" hidden></article>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="tab-settings" class="panel" role="tabpanel">
+      <h2>LLM local</h2>
+      <p class="muted">La app autodetecta LM Studio, Ollama, vLLM y MLX-LM. Aquí puedes forzar un endpoint y consultar la recomendación de modelo según tu RAM.</p>
+
+      <article id="llm-card" class="card">
+        <p>Cargando estado…</p>
+      </article>
+
+      <h3>Forzar backend</h3>
+      <form id="llm-select-form" class="form">
+        <div class="row">
+          <label class="grow">Base URL (OpenAI-compatible, ej. http://localhost:1234/v1)
+            <input type="text" name="base_url" placeholder="Déjalo en blanco para autodetectar" />
+          </label>
+          <label>Modelo (opcional)
+            <input type="text" name="model" placeholder="ID del modelo" />
+          </label>
+        </div>
+        <div class="row">
+          <button class="btn primary" type="submit">Aplicar</button>
+          <button id="llm-redetect" class="btn" type="button">Reintentar autodetección</button>
+        </div>
+      </form>
+
+      <h3>Búsqueda de vocabulario</h3>
+      <form id="vocab-form" class="form">
+        <div class="row">
+          <input type="text" id="vocab-q" placeholder="Concepto, ej.: «to argue politely»" />
+          <button class="btn" type="submit">Buscar</button>
+        </div>
+      </form>
+      <ul id="vocab-results" class="vocab-list"></ul>
+    </section>
+  </main>
+
+  <footer class="muted small">
+    Local · sin Docker · datos en <code>data/</code> · audios y PDFs en <code>data/generated/</code>.
+    El análisis de speaking es <b>orientativo</b> (fluidez y calidad de grabación), no un diagnóstico fonético exacto.
+  </footer>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

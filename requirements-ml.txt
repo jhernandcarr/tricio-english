@@ -1,0 +1,10 @@
+# Dependencias OPCIONALES de ML/audio para C1 Speaking Trainer.
+# Instálalas para activar la transcripción local de voz (faster-whisper),
+# los embeddings semánticos reales (sentence-transformers) y métricas de
+# audio más finas (librosa). La app funciona sin ellas en modo degradado.
+#
+#   python -m pip install -r requirements-ml.txt
+#
+faster-whisper==1.1.0
+sentence-transformers==3.3.1
+librosa==0.10.2

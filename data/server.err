@@ -1,0 +1,4 @@
+C:\dev\tricio\tricio-english\app\schemas.py:11: UserWarning: Field name "register" in "VocabEntry" shadows an attribute in parent "BaseModel"
+  class VocabEntry(BaseModel):
+C:\dev\tricio\tricio-english\.venv\Lib\site-packages\sqlmodel\main.py:536: UserWarning: Field name "register" in "VocabItem" shadows an attribute in parent "SQLModel"
+  new_cls = super().__new__(cls, name, bases, dict_used, **config_kwargs)
